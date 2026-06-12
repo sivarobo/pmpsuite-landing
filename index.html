@@ -113,11 +113,22 @@
   .btn-secondary:hover { background: rgba(255,255,255,0.2); }
 
   .hero-stats {
-    display: flex; gap: 2.5rem; justify-content: center; flex-wrap: wrap;
+    display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap;
   }
-  .stat { text-align: center; }
-  .stat-num { font-size: 1.8rem; font-weight: 800; color: var(--white); }
+  .stat {
+    text-align: center;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 14px;
+    padding: 14px 24px;
+    min-width: 100px;
+  }
+  .stat-num { font-size: 1.8rem; font-weight: 800; }
   .stat-label { font-size: 0.8rem; color: #93c5fd; margin-top: 2px; }
+  .stat:nth-child(1) .stat-num { color: #fbbf24; }
+  .stat:nth-child(2) .stat-num { color: #4ade80; }
+  .stat:nth-child(3) .stat-num { color: #60a5fa; }
+  .stat:nth-child(4) .stat-num { color: #f472b6; }
 
   /* FEATURES */
   .section {
@@ -144,29 +155,57 @@
     gap: 1.5rem;
   }
   .feature-card {
-    background: var(--gray-50);
-    border: 1px solid #e2e8f0;
     border-radius: 16px; padding: 1.75rem;
     transition: all 0.25s;
+    border: 1px solid transparent;
   }
   .feature-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 40px rgba(30,58,138,0.1);
-    border-color: var(--accent);
+    box-shadow: 0 12px 35px rgba(15,31,75,0.12);
   }
   .feature-icon {
-    width: 48px; height: 48px; border-radius: 12px;
-    background: var(--light-blue);
+    width: 52px; height: 52px; border-radius: 14px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 1.4rem; margin-bottom: 1rem;
+    font-size: 1.5rem; margin-bottom: 1rem;
   }
   .feature-card h3 {
-    font-size: 1.05rem; font-weight: 700; color: var(--navy);
+    font-size: 1.05rem; font-weight: 700;
     margin-bottom: 0.5rem;
   }
   .feature-card p {
-    font-size: 0.9rem; color: var(--gray-600); line-height: 1.6;
+    font-size: 0.9rem; line-height: 1.6;
   }
+
+  /* Feature color variants */
+  .fc-1 { background: #fef3e2; }
+  .fc-1 .feature-icon { background: #fde6c4; }
+  .fc-1 h3 { color: #b45309; }
+  .fc-1 p { color: #92653a; }
+
+  .fc-2 { background: #eef2ff; }
+  .fc-2 .feature-icon { background: #e0e7ff; }
+  .fc-2 h3 { color: #4338ca; }
+  .fc-2 p { color: #5b5fa8; }
+
+  .fc-3 { background: #f0fdf4; }
+  .fc-3 .feature-icon { background: #dcfce7; }
+  .fc-3 h3 { color: #15803d; }
+  .fc-3 p { color: #4d7a5e; }
+
+  .fc-4 { background: #fdf2f8; }
+  .fc-4 .feature-icon { background: #fce7f3; }
+  .fc-4 h3 { color: #be185d; }
+  .fc-4 p { color: #a35d7e; }
+
+  .fc-5 { background: #ecfeff; }
+  .fc-5 .feature-icon { background: #cffafe; }
+  .fc-5 h3 { color: #0e7490; }
+  .fc-5 p { color: #4c8a99; }
+
+  .fc-6 { background: #f5f3ff; }
+  .fc-6 .feature-icon { background: #ede9fe; }
+  .fc-6 h3 { color: #6d28d9; }
+  .fc-6 p { color: #7c6fa3; }
 
   /* HOW IT WORKS */
   .how-section {
@@ -187,13 +226,14 @@
   }
   .step {
     padding: 1.5rem 1rem;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(255,255,255,0.1);
     border-radius: 16px;
+    border: 1px solid transparent;
+    transition: transform 0.2s;
   }
+  .step:hover { transform: translateY(-4px); }
   .step-num {
     width: 44px; height: 44px; border-radius: 50%;
-    background: var(--gold); color: #1a1a1a;
+    color: #1a1a1a;
     font-size: 1.1rem; font-weight: 800;
     display: flex; align-items: center; justify-content: center;
     margin: 0 auto 1rem;
@@ -201,10 +241,20 @@
   .step h4 { font-size: 0.95rem; font-weight: 700; color: var(--white); margin-bottom: 0.4rem; }
   .step p { font-size: 0.82rem; color: #93c5fd; line-height: 1.5; }
 
+  /* Step color variants */
+  .sc-1 { background: rgba(251,191,36,0.1); }
+  .sc-1 .step-num { background: #fbbf24; }
+  .sc-2 { background: rgba(96,165,250,0.1); }
+  .sc-2 .step-num { background: #60a5fa; }
+  .sc-3 { background: rgba(74,222,128,0.1); }
+  .sc-3 .step-num { background: #4ade80; }
+  .sc-4 { background: rgba(244,114,182,0.1); }
+  .sc-4 .step-num { background: #f472b6; }
+
   /* FREE PLAN */
   .plan-section {
     padding: 5rem 2rem;
-    background: var(--gray-50);
+    background: linear-gradient(135deg, #fef9e7 0%, #f0fdf4 50%, #eff6ff 100%);
   }
   .plan-inner {
     max-width: 800px; margin: 0 auto; text-align: center;
@@ -214,6 +264,7 @@
     border: 2px solid var(--accent);
     border-radius: 20px; padding: 3rem 2rem;
     position: relative; overflow: hidden;
+    box-shadow: 0 20px 60px rgba(59,130,246,0.15);
   }
   .plan-badge {
     position: absolute; top: 20px; right: 20px;
@@ -229,15 +280,19 @@
   .plan-features {
     list-style: none; margin: 1.5rem 0 2rem;
     display: grid; grid-template-columns: 1fr 1fr;
-    gap: 0.75rem; text-align: left;
+    gap: 0.85rem; text-align: left;
   }
   .plan-features li {
     display: flex; align-items: center; gap: 8px;
     font-size: 0.95rem; color: var(--gray-600);
   }
   .plan-features li::before {
-    content: '✓'; color: var(--green);
-    font-weight: 700; flex-shrink: 0;
+    content: '✓';
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--green-light); color: var(--green);
+    font-weight: 700; font-size: 0.75rem;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
   }
 
   /* SUBJECTS */
@@ -247,21 +302,26 @@
   }
   .subject-chip {
     display: flex; align-items: center; gap: 10px;
-    background: var(--white); border: 1.5px solid #e2e8f0;
-    border-radius: 999px; padding: 10px 20px;
-    font-size: 0.95rem; font-weight: 600; color: var(--navy);
+    border: none;
+    border-radius: 999px; padding: 12px 24px;
+    font-size: 0.95rem; font-weight: 700;
     transition: all 0.2s;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
   }
   .subject-chip:hover {
-    border-color: var(--accent);
-    background: var(--light-blue);
-    transform: translateY(-2px);
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
   }
-  .subject-icon { font-size: 1.2rem; }
+  .subject-icon { font-size: 1.3rem; }
+  .sub-1 { background: #fef3e2; color: #b45309; }
+  .sub-2 { background: #eef2ff; color: #4338ca; }
+  .sub-3 { background: #f0fdf4; color: #15803d; }
+  .sub-4 { background: #fdf2f8; color: #be185d; }
+  .sub-5 { background: #ecfeff; color: #0e7490; }
 
   /* CTA SECTION */
   .cta-section {
-    background: linear-gradient(135deg, #0f1f4b, #1e3a8a);
+    background: linear-gradient(135deg, #0f1f4b, #1e3a8a, #7c3aed);
     padding: 5rem 2rem; text-align: center;
   }
   .cta-section h2 {
@@ -270,7 +330,7 @@
     margin-bottom: 1rem; letter-spacing: -0.5px;
   }
   .cta-section p {
-    font-size: 1.1rem; color: #93c5fd;
+    font-size: 1.1rem; color: #c7d2fe;
     margin-bottom: 2rem;
   }
 
@@ -291,7 +351,8 @@
 
   @media (max-width: 600px) {
     .plan-features { grid-template-columns: 1fr; }
-    .hero-stats { gap: 1.5rem; }
+    .hero-stats { gap: 0.8rem; }
+    .stat { padding: 10px 16px; min-width: 80px; }
     .steps { grid-template-columns: 1fr 1fr; }
   }
 </style>
@@ -348,32 +409,32 @@
     <h2 class="section-title">எல்லாமே ஒரே இடத்தில்</h2>
     <p class="section-sub">Teachers-க்காக specially design பண்ணப்பட்ட AI tools.</p>
     <div class="features-grid fade-up">
-      <div class="feature-card">
+      <div class="feature-card fc-1">
         <div class="feature-icon">📄</div>
         <h3>AI Question Paper</h3>
         <p>TN Board blueprint-க்கு ஏற்ப Part I, II, III, IV — automatically generate ஆகும். Answer key உட்பட!</p>
       </div>
-      <div class="feature-card">
+      <div class="feature-card fc-2">
         <div class="feature-icon">📝</div>
         <h3>Answer Sheet Evaluation</h3>
         <p>Student handwriting photo upload பண்ணினால் Gemini AI step-by-step திருத்தும்.</p>
       </div>
-      <div class="feature-card">
+      <div class="feature-card fc-3">
         <div class="feature-icon">⚙️</div>
         <h3>Custom Blueprint</h3>
         <p>Marks, lessons, difficulty level — எல்லாவற்றையும் நீங்களே customize பண்ணலாம்.</p>
       </div>
-      <div class="feature-card">
+      <div class="feature-card fc-4">
         <div class="feature-icon">📥</div>
         <h3>Word File Download</h3>
         <p>Professional .docx format-ல் download — MS Word, Google Docs எங்கும் திறக்கலாம்.</p>
       </div>
-      <div class="feature-card">
+      <div class="feature-card fc-5">
         <div class="feature-icon">🔐</div>
         <h3>Secure Login</h3>
         <p>Email OTP verification மூலம் secure registration. Data எப்போதும் safe.</p>
       </div>
-      <div class="feature-card">
+      <div class="feature-card fc-6">
         <div class="feature-icon">🎯</div>
         <h3>3 Difficulty Levels</h3>
         <p>Easy, Medium, Hard — exam type-க்கு ஏற்ப difficulty set பண்ணலாம்.</p>
@@ -388,11 +449,11 @@
     <div class="section-label" style="color:var(--accent);">Subjects</div>
     <h2 class="section-title" style="color:var(--navy);">Class 10 — எல்லா பாடங்களும்</h2>
     <div class="subjects-grid fade-up">
-      <div class="subject-chip"><span class="subject-icon">📚</span> தமிழ்</div>
-      <div class="subject-chip"><span class="subject-icon">🔤</span> English</div>
-      <div class="subject-chip"><span class="subject-icon">🔢</span> Mathematics</div>
-      <div class="subject-chip"><span class="subject-icon">🔬</span> Science</div>
-      <div class="subject-chip"><span class="subject-icon">🌍</span> Social Science</div>
+      <div class="subject-chip sub-1"><span class="subject-icon">📚</span> தமிழ்</div>
+      <div class="subject-chip sub-2"><span class="subject-icon">🔤</span> English</div>
+      <div class="subject-chip sub-3"><span class="subject-icon">🔢</span> Mathematics</div>
+      <div class="subject-chip sub-4"><span class="subject-icon">🔬</span> Science</div>
+      <div class="subject-chip sub-5"><span class="subject-icon">🌍</span> Social Science</div>
     </div>
   </div>
 </div>
@@ -404,22 +465,22 @@
     <h2 class="section-title">4 Steps மட்டும்!</h2>
     <p class="section-sub">Register பண்ணி 2 நிமிடத்தில் உங்கள் first question paper ready!</p>
     <div class="steps fade-up">
-      <div class="step">
+      <div class="step sc-1">
         <div class="step-num">1</div>
         <h4>Register / Login</h4>
         <p>Email OTP மூலம் secure login</p>
       </div>
-      <div class="step">
+      <div class="step sc-2">
         <div class="step-num">2</div>
         <h4>Subject & Lessons தேர்வு</h4>
         <p>பாடம், lesson, exam type select</p>
       </div>
-      <div class="step">
+      <div class="step sc-3">
         <div class="step-num">3</div>
         <h4>Marks Set பண்ணுங்கள்</h4>
         <p>Blueprint customize பண்ணுங்கள்</p>
       </div>
-      <div class="step">
+      <div class="step sc-4">
         <div class="step-num">4</div>
         <h4>Generate & Download!</h4>
         <p>30 seconds-ல் .docx ready</p>
